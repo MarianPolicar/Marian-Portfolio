@@ -150,21 +150,7 @@ export default function Hero() {
 
         {/* CTAs */}
         <motion.div {...fadeUp(0.5)} style={{ display: 'flex', gap: '1rem', marginTop: '3rem', flexWrap: 'wrap' }}>
-          <motion.a
-            href="mailto:policar.m0411@gmail.com"
-            whileHover={{ scale: 1.04, boxShadow: '0 0 40px rgba(0,255,179,0.35)' }}
-            whileTap={{ scale: 0.96 }}
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
-              textDecoration: 'none', fontFamily: 'DM Mono, monospace',
-              fontSize: '0.78rem', letterSpacing: '0.1em', textTransform: 'uppercase',
-              padding: '0.9rem 2.2rem', borderRadius: 3,
-              background: 'var(--neon)', color: '#060810', fontWeight: 600,
-              transition: 'box-shadow 0.3s',
-            }}
-          >
-            ✉ Contact Me
-          </motion.a>
+
           <motion.a
             href="#projects"
             whileHover={{ scale: 1.04, borderColor: 'rgba(0,255,179,0.5)', color: 'var(--neon)' }}
