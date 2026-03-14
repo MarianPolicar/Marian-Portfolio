@@ -63,23 +63,7 @@ export default function Hero() {
 
         {/* Tag */}
         <motion.div {...fadeUp(0)}>
-          <motion.span
-            whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(0,255,179,0.2)' }}
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
-              fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase',
-              color: 'var(--neon)', border: '1px solid rgba(0,255,179,0.3)',
-              padding: '0.35rem 1rem', borderRadius: 2, marginBottom: '2.5rem',
-              background: 'rgba(0,255,179,0.04)',
-            }}
-          >
-            <motion.span
-              animate={{ opacity: [1, 0, 1] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--neon)', display: 'inline-block' }}
-            />
-            Available for Work
-          </motion.span>
+
         </motion.div>
 
         {/* Name */}
