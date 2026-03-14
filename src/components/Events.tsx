@@ -16,7 +16,7 @@ const event = {
     'Real-Time Tracking',
   ],
   liveUrl: '/qrAttendanceDocuments.pdf',
-  codeUrl: 'https://github.com/MarianPolicar/QR-Attendance-System',
+  codeUrl: 'https://www.canva.com/design/DAGr0mMoMBw/SsztWnjYIVPvvgRM_r5gDQ/edit?utm_content=DAGr0mMoMBw&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
 };
 
 export default function Events() {
