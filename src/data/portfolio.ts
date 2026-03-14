@@ -94,7 +94,7 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript'],
     emoji: '💸',
     featured: false,
-    liveUrl: '',
+    liveUrl: 'https://smart-spend-gamma.vercel.app',
     codeUrl: 'https://github.com/MarianPolicar/SmartSpend',
   },
 ];

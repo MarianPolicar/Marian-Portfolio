@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import SectionHeader from './SectionHeader';
 
-
 const imageCerts = [
   {
     image: '/lanaoCerti.jpg',
@@ -13,77 +12,71 @@ const imageCerts = [
 
 export default function Certifications() {
   return (
-    <section id="certifications" data-section="certifications" style={{ padding: '7rem 4rem' }}>
+    <section id="certifications" data-section="certifications" style={{ padding: '8rem 4rem' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
         <SectionHeader num="04" title="Certifications" />
 
-        {/* Image Certificates */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          style={{ marginBottom: '3rem' }}
+          transition={{ duration: 0.6 }}
+          style={{ marginBottom: '1rem' }}
         >
-          <div style={{
-            fontFamily: 'Syne, sans-serif', fontSize: '0.8rem', fontWeight: 700,
-            letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--muted)',
-            marginBottom: '1.5rem', paddingBottom: '0.5rem', borderBottom: '1px solid var(--border)',
+          <p style={{
+            fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase',
+            color: 'var(--muted)', marginBottom: '1.5rem', paddingBottom: '0.6rem',
+            borderBottom: '1px solid var(--border)', fontFamily: 'DM Mono, monospace',
           }}>
             Recognition & Awards
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '1.5rem' }}>
             {imageCerts.map((cert, i) => (
               <motion.div
                 key={cert.title}
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                whileHover={{ y: -5, boxShadow: '0 20px 50px rgba(0,255,179,0.08)' }}
+                transition={{ duration: 0.7, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] as any }}
+                whileHover={{ y: -6, boxShadow: '0 24px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,255,179,0.2)' }}
                 style={{
                   background: 'var(--card)', border: '1px solid var(--border)',
-                  borderRadius: 6, overflow: 'hidden', transition: 'border-color 0.3s',
+                  borderRadius: 8, overflow: 'hidden', transition: 'all 0.35s',
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(0,255,179,0.35)')}
-                onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'var(--border)')}
               >
-                {/* Certificate Image */}
-                <div style={{
-                  width: '100%', overflow: 'hidden',
-                  borderBottom: '1px solid var(--border)',
-                  background: '#0d1117',
-                }}>
-                  <img
+                <div style={{ width: '100%', overflow: 'hidden', background: '#0a0f1a', borderBottom: '1px solid var(--border)', position: 'relative' }}>
+                  <motion.img
                     src={cert.image}
                     alt={cert.title}
-                    style={{
-                      width: '100%', height: '100%',
-                      objectFit: 'cover', display: 'block',
-                      transition: 'transform 0.4s ease',
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.03)')}
-                    onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+                    whileHover={{ scale: 1.04 }}
+                    transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] as any }}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                   />
+                  {/* Overlay gradient at bottom */}
+                  <div style={{
+                    position: 'absolute', bottom: 0, left: 0, right: 0, height: 60,
+                    background: 'linear-gradient(to top, var(--card), transparent)',
+                    pointerEvents: 'none',
+                  }} />
                 </div>
 
-                {/* Info */}
-                <div style={{ padding: '1.2rem 1.5rem' }}>
-                  <span style={{
-                    fontSize: '0.63rem', letterSpacing: '0.12em', textTransform: 'uppercase',
-                    color: 'var(--neon3)', background: 'rgba(123,92,255,0.07)',
-                    border: '1px solid rgba(123,92,255,0.2)', padding: '0.2rem 0.6rem',
-                    borderRadius: 2, display: 'inline-block', marginBottom: '0.7rem',
-                  }}>
+                <div style={{ padding: '1.4rem 1.6rem 1.6rem' }}>
+                  <motion.span
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    style={{
+                      fontSize: '0.6rem', letterSpacing: '0.14em', textTransform: 'uppercase',
+                      color: 'var(--neon3)', background: 'rgba(123,92,255,0.08)',
+                      border: '1px solid rgba(123,92,255,0.2)', padding: '0.2rem 0.7rem',
+                      borderRadius: 2, display: 'inline-block', marginBottom: '0.8rem',
+                    }}
+                  >
                     {cert.event}
-                  </span>
-                  <div style={{
-                    fontFamily: 'Syne, sans-serif', fontSize: '1rem',
-                    fontWeight: 700, color: 'var(--text)', marginBottom: '0.5rem',
-                  }}>
+                  </motion.span>
+                  <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '1rem', fontWeight: 700, color: 'var(--text)', marginBottom: '0.5rem' }}>
                     {cert.title}
                   </div>
-                  <p style={{ fontSize: '0.78rem', color: 'var(--muted)', lineHeight: 1.7 }}>
+                  <p style={{ fontSize: '0.78rem', color: 'var(--muted)', lineHeight: 1.75 }}>
                     {cert.description}
                   </p>
                 </div>
@@ -91,7 +84,6 @@ export default function Certifications() {
             ))}
           </div>
         </motion.div>
-
       </div>
     </section>
   );
